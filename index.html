@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Mi Amor ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d88,#ff99cc);
+overflow-x:hidden;
+text-align:center;
+color:white;
+}
+
+/* Corazones flotando */
+
+.corazon{
+position:fixed;
+bottom:-30px;
+animation:subir 10s linear infinite;
+opacity:.8;
+pointer-events:none;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+/* Portada */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:4rem;
+margin-bottom:20px;
+text-shadow:0 0 15px white;
+}
+
+.hero p{
+font-size:1.3rem;
+max-width:700px;
+}
+
+.btn{
+margin-top:25px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:20px;
+cursor:pointer;
+background:white;
+color:#ff4081;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* Carta */
+
+.carta{
+display:none;
+max-width:900px;
+margin:40px auto;
+background:white;
+color:#333;
+padding:35px;
+border-radius:25px;
+box-shadow:0 0 30px rgba(0,0,0,.25);
+}
+
+.carta h2{
+color:#ff4081;
+margin-bottom:15px;
+}
+
+.palabras{
+background:#fff0f6;
+padding:25px;
+border-radius:20px;
+margin-top:25px;
+line-height:1.8;
+}
+
+#mensajeSorpresa{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+color:#ff4081;
+}
+
+.final{
+margin-top:40px;
+font-size:30px;
+font-weight:bold;
+color:#ff4081;
+}
+
+/* Confeti */
+
+.confeti{
+position:fixed;
+top:-10px;
+width:10px;
+height:10px;
+background:white;
+animation:caer 4s linear forwards;
+pointer-events:none;
+}
+
+@keyframes caer{
+0%{
+transform:translateY(0) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+<body>
+
+<div id="corazones"></div>
+
+<section class="hero">
+
+<h1>🎂 Feliz Cumpleaños Mi Niña Preciosa ❤️</h1>
+
+<p>
+Hoy es un día muy especial porque nació la persona que más amo.
+Espero te guste este pequeñito detalle.
+</p>
+
+<button class="btn" onclick="abrirCarta()">
+💌 Abrir Mi Regalo
+</button>
+
+</section>
+
+<div class="carta" id="carta">
+
+<h2>❤️ Feliz Cumpleaños MI AMOOOOOOOOOOOOOOOOOOR</h2>
+
+<p>
+Feliz cumpleaños mi amor.
+
+Espero que hoy sea un día lleno de muchas cosas bonitas para ti mi amorcito.
+Gracias por formar parte de mi vida y por hacer que cada día tenga algo especial, eres una niña tan especial para mi que no quiero soltarte jamaasss.
+
+Aunque hoy no pueda estar contigo físicamente, quiero que sepas que estás presente en cada uno de mis pensamientos y desde aca te mando muchas felicitaciones corazonnn.
+</p>
+
+<div class="palabras">
+
+<h2>📝 Lo Que Siento Por Ti</h2>
+
+<p>
+
+Mi amorcito lindo hoy es tu dia mi amorcito y no sabes las anas que tengo de poder haver pasado este dia contigo haciendo este dia mas inolvidable
+No solo eres mi Novia, Eres mucho mas que eso, eres la luz que le dio muchisima luuz a mi vida y esa misma luz nacio hace 14 años 
+Waoos mi amoor que grande estaisss ostiazzz, te amo mucho chiquita hermosa Pasala muy bien el dia de hoy,
+Yo te estare acopañando a la distancia por ahora TEAMOOOOOOOOOOOOOOOOOOOOO.
+
+</p>
+
+</div>
+
+<div class="palabras">
+
+<h2>✨ Nuestros Sueños</h2>
+
+<p>
+
+Mi amorcito unos de los sueños que obviamente es muy obvio es pasar un dia tan importante como estos ahi conti
+me gustaria andar ahi diciendote cuanto te amo cuanto me importas, cuantoo influyes en mi y en lo feliz que logras hacerme.
+hay muchos planes que este pequeño espacio no alcanzaria a soportar tanto JSJSJSJ   .
+
+</p>
+
+</div>
+
+<br>
+
+<button class="btn" onclick="mensajeSorpresa()">
+🎁 Abrir Sorpresa "TOCA VARIAS VECES"
+</button>
+
+<div id="mensajeSorpresa"></div>
+
+<div class="final">
+❤️ Te Amo Muchísimo  Mi Isis Hermosaaaaaa❤️
+</div>
+
+</div>
+
+<audio id="musica" src="butterflies.mpeg"></audio>
+
+<script>
+
+function abrirCarta(){
+
+document.getElementById("carta").style.display="block";
+
+document.getElementById("musica").play();
+
+crearConfeti();
+
+window.scrollTo({
+top: document.getElementById("carta").offsetTop,
+behavior:"smooth"
+});
+
+}
+
+const mensajes = [
+
+"❤️ Gracias por existir y llegar a mi vida.",
+
+"🌹 Eres mi persona fav fav fav fav fav.",
+
+"✨ Cada día me enamoro más de ti omg me tienes lokooooo.",
+
+"🥰 Mi lugar favorito siempre será contigo.",
+
+"💖 Espero celebrar muchísimos cumpleaños más a tu lado y lit a tu ladooo.",
+
+"💍 Sueño con cumplir todos nuestros planes juntos y logar a tener un lugar lleno de amor y tranquilidad entre  los dos.",
+
+"🌙 No importa la distancia, siempre estás en mi corazón en mi mente FELICIDADEEEEEESS MI AMOOOOR FELICES 14 AÑOTEESS."
+
+];
+
+function mensajeSorpresa(){
+
+let numero = Math.floor(Math.random()*mensajes.length);
+
+document.getElementById("mensajeSorpresa").innerHTML =
+mensajes[numero];
+
+}
+
+/* Corazones */
+
+setInterval(()=>{
+
+let corazon = document.createElement("div");
+
+corazon.classList.add("corazon");
+
+corazon.innerHTML = "❤️";
+
+corazon.style.left = Math.random()*100 + "%";
+
+corazon.style.fontSize = (20 + Math.random()*25) + "px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},10000);
+
+},400);
+
+/* Confeti */
+
+function crearConfeti(){
+
+for(let i=0;i<120;i++){
+
+let confeti=document.createElement("div");
+
+confeti.classList.add("confeti");
+
+confeti.style.left=Math.random()*100+"%";
+
+confeti.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(confeti);
+
+setTimeout(()=>{
+confeti.remove();
+},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
